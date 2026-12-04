@@ -6,7 +6,7 @@
 
 **Geliştirici: Serkan Aydınlı** · **0.4.6 beta** · **MIT**
 
-[**macOS kurulum dosyasını indir ↓**](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/Sikistirici-0.4.6-macOS-arm64.pkg) · [ZIP indir](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/Sikistirici-0.4.6-macOS-arm64.zip) · [Tüm sürümler](https://github.com/serkanaydinli/sikistirici/releases) · [Hata bildir](https://github.com/serkanaydinli/sikistirici/issues)
+[**DMG indir ↓**](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/Sikistirici-0.4.6-macOS-arm64.dmg) · [PKG indir](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/Sikistirici-0.4.6-macOS-arm64.pkg) · [ZIP indir](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/Sikistirici-0.4.6-macOS-arm64.zip) · [DMG SHA-256](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/SHA256SUMS-0.4.6-DMG.txt) · [PKG/ZIP SHA-256](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/SHA256SUMS-0.4.6.txt) · [Tüm sürümler](https://github.com/serkanaydinli/sikistirici/releases) · [Hata bildir](https://github.com/serkanaydinli/sikistirici/issues)
 
 Apple Silicon · macOS 14+ · SwiftUI · ZIP / 7z / RAR
 
@@ -38,7 +38,9 @@ Dosya işlemleri Mac üzerinde yapılır. Bulut hesabı gerekmez. RAR oluşturul
 
 **ZIP ile kurulum:** Hazır uygulama ZIP'ini açıp `Sıkıştırıcı.app` dosyasını Uygulamalar klasörüne taşı. Bu beta paket **ad-hoc imzalıdır; Apple Developer ID / notarization onayı yoktur**. PKG ayrıca Developer ID Installer sertifikasıyla imzalanmamıştır. İndirilen kurulum dosyası veya uygulama macOS tarafından engellenebilir. İmzalama durumu [dağıtım belgesinde](docs/DISTRIBUTION.md) açıklanır.
 
-**DMG ve Homebrew:** Sürükle-bırak DMG için [sürüm eklerini](https://github.com/serkanaydinli/sikistirici/releases/tag/v0.4.6) kontrol edin. Ücretsiz dağıtım seçenekleri, SHA-256 doğrulama adımları ve üçüncü taraf Homebrew tap kurulumu [dağıtım rehberinde](docs/DISTRIBUTION.md#ücretsiz-beta-dağıtımı-developer-id-olmadan) yer alır. Apple noter onayı yoktur; Homebrew kurulumu da güvenlik denetimleri nedeniyle reddedilebilir.
+**DMG kurulumu:** [DMG dosyasını](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/Sikistirici-0.4.6-macOS-arm64.dmg) indirin ve [SHA-256 listesini](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/SHA256SUMS-0.4.6-DMG.txt) kullanarak doğrulayın. Disk görüntüsünü açıp Sıkıştırıcı.app dosyasını Applications (Uygulamalar) kısayoluna sürükleyin. DMG, 4 Aralık 2026'da mevcut 0.4.6 ZIP'inden oluşturulmuş ve [macOS yayın işlemi](https://github.com/serkanaydinli/sikistirici/actions/runs/47353685781) başarıyla tamamlanmıştır.
+
+**Homebrew:** Ücretsiz dağıtım seçenekleri, SHA-256 doğrulama adımları ve üçüncü taraf Homebrew tap kurulumu [dağıtım rehberinde](docs/DISTRIBUTION.md#ücretsiz-beta-dağıtımı-developer-id-olmadan) yer alır. Apple noter onayı yoktur; Homebrew kurulumu da güvenlik denetimleri nedeniyle reddedilebilir.
 
 ```sh
 brew tap serkanaydinli/sikistirici https://github.com/serkanaydinli/sikistirici.git

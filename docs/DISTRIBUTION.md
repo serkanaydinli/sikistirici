@@ -26,11 +26,11 @@ Herkese yönelik imzalı PKG dağıtımı için ayrıca **Developer ID Installer
 
 ## Ücretsiz beta dağıtımı (Developer ID olmadan)
 
-Apple Silicon ve macOS 14+ için yayımlanmış 0.4.6 PKG ve ZIP dosyaları korunur. Uygulama ad hoc imzalıdır; PKG ve DMG kapları Developer ID imzalı değildir ve hiçbirinin Apple noter onayı yoktur. SHA-256 bütünlüğü ve yerel kod imzası, geliştirici kimliği veya zararlı yazılım taraması yerine geçmez.
+Apple Silicon ve macOS 14+ için yayımlanmış 0.4.6 PKG ve ZIP dosyaları korunur; [DMG](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/Sikistirici-0.4.6-macOS-arm64.dmg) de 4 Aralık 2026'da sürüm eklerine eklenmiştir. Uygulama ad hoc imzalıdır; PKG ve DMG kapları Developer ID imzalı değildir ve hiçbirinin Apple noter onayı yoktur. SHA-256 bütünlüğü ve yerel kod imzası, geliştirici kimliği veya zararlı yazılım taraması yerine geçmez.
 
 ### SHA-256 ile indirme doğrulama
 
-Resmi [0.4.6 sürüm sayfasından](https://github.com/serkanaydinli/sikistirici/releases/tag/v0.4.6) istediğiniz dosyayı ve uygun SHA-256 listesini aynı dizine indirin. PKG ve ZIP için `SHA256SUMS-0.4.6.txt`; DMG yayımlandığında ayrı `SHA256SUMS-0.4.6-DMG.txt` kullanılır. Terminalde ilgili dizine geçerek:
+Resmi [0.4.6 sürüm sayfasından](https://github.com/serkanaydinli/sikistirici/releases/tag/v0.4.6) istediğiniz dosyayı ve uygun SHA-256 listesini aynı dizine indirin. PKG ve ZIP için [`SHA256SUMS-0.4.6.txt`](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/SHA256SUMS-0.4.6.txt); DMG için ayrı [`SHA256SUMS-0.4.6-DMG.txt`](https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/SHA256SUMS-0.4.6-DMG.txt) kullanılır. Terminalde ilgili dizine geçerek:
 
 ```sh
 shasum -a 256 Sikistirici-0.4.6-macOS-arm64.pkg
@@ -51,7 +51,7 @@ Yalnız indirdiğiniz PKG/ZIP için komutu çalıştırıp sonucu listede aynı 
 (cd dist && shasum -a 256 Sikistirici-0.4.6-macOS-arm64.dmg > SHA256SUMS-0.4.6-DMG.txt)
 ```
 
-Yayın iş akışı (`.github/workflows/publish-0.4.6-dmg.yml`) mevcut 0.4.6 ZIP'ini sabit SHA-256 ile doğrulayıp macOS üzerinde DMG oluşturur. Eski PKG/ZIP dosyalarına veya sürüm etiketine dokunmadan yalnız yeni DMG ve ayrı özet listesini ekler. Başarı durumu [Actions](https://github.com/serkanaydinli/sikistirici/actions) üzerinden kontrol edilir. Mevcut aynı adlı eklerin üzerine yazılmaz; kısmi yükleme durumunda sürüm ekleri elle incelenmelidir.
+Yayın iş akışı (`.github/workflows/publish-0.4.6-dmg.yml`) mevcut 0.4.6 ZIP'ini sabit SHA-256 ile doğrulayıp macOS üzerinde DMG oluşturur. Eski PKG/ZIP dosyalarına veya sürüm etiketine dokunmadan yalnız yeni DMG ve ayrı özet listesini ekler. 4 Aralık 2026 tarihli [başarılı yayın kaydında](https://github.com/serkanaydinli/sikistirici/actions/runs/47353685781) DMG bütünlüğü, salt okunur bağlama, uygulama imzaları ve yükleme sonrası SHA-256 doğrulanmıştır. Gerçek kullanıcı kurulumu ve Homebrew kurulumu henüz test edilmemiştir. Mevcut aynı adlı eklerin üzerine yazılmaz; kısmi yükleme durumunda sürüm ekleri elle incelenmelidir.
 
 ### Homebrew (üçüncü taraf tap)
 
