@@ -20,5 +20,5 @@ for code in "$app/Contents/Resources/7zz" \
         exit 65
     fi
 done
-/usr/bin/lipo -verify_arch arm64 "$app/Contents/MacOS/Sikistirici"
+/usr/bin/lipo "$app/Contents/MacOS/Sikistirici" -verify_arch arm64
 printf 'Yerel imza ve Hardened Runtime kontrolleri başarılı (Apple noter onayı anlamına gelmez).\n'

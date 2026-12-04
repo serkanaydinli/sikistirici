@@ -40,6 +40,7 @@ jobs:
           app="$PWD/app/Sıkıştırıcı.app"
           [ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 0.4.6 ]
           "$GITHUB_WORKSPACE/scripts/verify-release-app.sh" "$app"
+      # Verify the source ZIP and executable architecture before packaging.
       - name: Build and validate drag-and-drop DMG
         shell: bash
         run: |
