@@ -58,5 +58,5 @@ done
 # Fail closed if source/build paths remain in any shipped executable.
 /usr/bin/swift "$project_root/scripts/check-release-privacy.swift" "$app_path"
 codesign "${signing_options[@]}" "$app_path"
-codesign --verify --deep --strict "$app_path"
+"$project_root/scripts/verify-release-app.sh" "$app_path"
 printf 'Uygulama hazır: %s\n' "$app_path"

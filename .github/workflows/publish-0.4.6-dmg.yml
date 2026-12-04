@@ -1,0 +1,69 @@
+name: Publish 0.4.6 beta DMG
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-0.4.6-dmg.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sikistirici-0.4.6-dmg
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'serkanaydinli/sikistirici' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify scripts and published source ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n scripts/build-dmg.sh
+          bash -n scripts/verify-release-app.sh
+          bash -n scripts/build-app.sh
+          ruby -c Casks/sikistirici.rb
+          mkdir -p "$RUNNER_TEMP/sikistirici/input"
+          cd "$RUNNER_TEMP/sikistirici/input"
+          curl --fail --location --silent --show-error --retry 3 --max-time 120 \
+            https://github.com/serkanaydinli/sikistirici/releases/download/v0.4.6/Sikistirici-0.4.6-macOS-arm64.zip \
+            -o Sikistirici-0.4.6-macOS-arm64.zip
+          printf '%s  %s\n' b5b33a519324aca0ce5a53ed31b09a8a74011675827419a284d33c7e9da9c4f3 Sikistirici-0.4.6-macOS-arm64.zip | shasum -a 256 -c -
+          mkdir app
+          ditto -x -k Sikistirici-0.4.6-macOS-arm64.zip app
+          app="$PWD/app/Sıkıştırıcı.app"
+          [ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")" = 0.4.6 ]
+          "$GITHUB_WORKSPACE/scripts/verify-release-app.sh" "$app"
+      - name: Build and validate drag-and-drop DMG
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sikistirici"
+          "$GITHUB_WORKSPACE/scripts/build-dmg.sh" "$PWD/input/app/Sıkıştırıcı.app" "$PWD/Sikistirici-0.4.6-macOS-arm64.dmg"
+          shasum -a 256 Sikistirici-0.4.6-macOS-arm64.dmg > SHA256SUMS-0.4.6-DMG.txt
+      - name: Add new assets without replacing existing downloads
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sikistirici"
+          repo=serkanaydinli/sikistirici
+          dmg=Sikistirici-0.4.6-macOS-arm64.dmg
+          sums=SHA256SUMS-0.4.6-DMG.txt
+          names=$(gh release view v0.4.6 --repo "$repo" --json assets --jq '.assets[].name')
+          if grep -Fxq "$dmg" <<< "$names" || grep -Fxq "$sums" <<< "$names"; then
+            echo 'Aynı adlı sürüm eki mevcut; üzerine yazılmadı. Sürüm eklerini elle kontrol edin.'
+            exit 1
+          fi
+          gh release upload v0.4.6 "$dmg" "$sums" --repo "$repo"
+          mkdir published
+          gh release download v0.4.6 --repo "$repo" --pattern "$dmg" --pattern "$sums" --dir published
+          cd published
+          shasum -a 256 -c "$sums"

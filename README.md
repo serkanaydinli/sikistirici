@@ -38,11 +38,18 @@ Dosya işlemleri Mac üzerinde yapılır. Bulut hesabı gerekmez. RAR oluşturul
 
 **ZIP ile kurulum:** Hazır uygulama ZIP'ini açıp `Sıkıştırıcı.app` dosyasını Uygulamalar klasörüne taşı. Bu beta paket **ad-hoc imzalıdır; Apple Developer ID / notarization onayı yoktur**. PKG ayrıca Developer ID Installer sertifikasıyla imzalanmamıştır. İndirilen kurulum dosyası veya uygulama macOS tarafından engellenebilir. İmzalama durumu [dağıtım belgesinde](docs/DISTRIBUTION.md) açıklanır.
 
+**DMG ve Homebrew:** Sürükle-bırak DMG için [sürüm eklerini](https://github.com/serkanaydinli/sikistirici/releases/tag/v0.4.6) kontrol edin. Ücretsiz dağıtım seçenekleri, SHA-256 doğrulama adımları ve üçüncü taraf Homebrew tap kurulumu [dağıtım rehberinde](docs/DISTRIBUTION.md#ücretsiz-beta-dağıtımı-developer-id-olmadan) yer alır. Apple noter onayı yoktur; Homebrew kurulumu da güvenlik denetimleri nedeniyle reddedilebilir.
+
+```sh
+brew tap serkanaydinli/sikistirici https://github.com/serkanaydinli/sikistirici.git
+brew install --cask serkanaydinli/sikistirici/sikistirici
+```
+
 ## macOS “Açılmadı” uyarısı
 
 Bu beta sürümün PKG kurulum dosyası Developer ID Installer ile imzalanmamıştır; uygulama yerel ad-hoc imzalıdır ve Apple noter onayı yoktur. Bu nedenle GitHub'dan indirilen dosya açılırken “Apple, kötü amaçlı bir yazılım içermediğini doğrulayamadı” uyarısı görülebilir. Bu mesaj zararlı yazılım tespit edildiği anlamına gelmez; güvenli olduğunun garantisi de değildir.
 
-Dosyayı [bu deponun resmi sürüm sayfasından](https://github.com/serkanaydinli/sikistirici/releases/tag/v0.4.6) indirdiyseniz ve çalıştırmayı seçiyorsanız:
+Dosyayı [bu deponun resmi sürüm sayfasından](https://github.com/serkanaydinli/sikistirici/releases/tag/v0.4.6) indirdiyseniz, [SHA-256 bütünlüğünü doğruladıysanız](docs/DISTRIBUTION.md#sha-256-ile-indirme-doğrulama) ve kaynağa güvenerek çalıştırmayı seçiyorsanız (hasarlı dosya veya kötü amaçlı yazılım uyarısında devam etmeyin):
 
 1. Uyarıdaki **Bitti** düğmesine basın.
 2. **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünü açın.
